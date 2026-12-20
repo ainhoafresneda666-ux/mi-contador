@@ -1,0 +1,36 @@
+<!-- 1. Contenedor donde se mostrará el resultado -->
+<div id="contador-dias" style="font-family: sans-serif; font-size: 24px; font-weight: bold;">
+  Calculando días...
+</div>
+
+<!-- 2. Script que calcula y actualiza los días -->
+<script>
+  // Cambia esta fecha por la que necesites (Formato: 'AAAA-MM-DD')
+  const fechaInicio = new Date('2024-02-02T00:00:00'); 
+
+  function actualizarContador() {
+    const ahora = new Date();
+    
+    // Diferencia en milisegundos
+    const diferencia = ahora - fechaInicio; 
+    
+    // Convertir milisegundos a días completos (1000ms * 60s * 60m * 24h)
+    const diasTranscurridos = Math.floor(diferencia / (1000 * 60 * 60 * 24));
+    
+    // Mostrar en pantalla
+    document.getElementById('contador-dias').innerText = 
+      `Han pasado ${diasTranscurridos} días.`;
+  }
+
+  // Ejecutar al cargar la página
+  actualizarContador(const horas = Math.floor((diferencia / (1000 * 60 * 60)) % 24);
+const minutos = Math.floor((diferencia / 1000 / 60) % 60);
+const segundos = Math.floor((diferencia / 1000) % 60);
+
+document.getElementById('contador-dias').innerText = 
+  `${diasTranscurridos} días, ${horas}h ${minutos}m ${segundos}s`;
+);
+  
+  // Actualizar cada minuto por si el usuario deja la pestaña abierta al cambiar de día
+  setInterval(actualizarContador, 1000);
+</script>
