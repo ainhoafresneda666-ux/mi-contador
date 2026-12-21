@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tiempo transcurrido</title>
+  <style>
+    .caja { display: flex; gap: 12px; font-family: system-ui, sans-serif; }
+    .unidad { text-align: center; padding: 10px 14px; border: 1px solid #ccc; border-radius: 8px; }
+    .num { font-size: 2rem; font-weight: 700; display: block; }
+  </style>
+</head>
+<body>
+  <div id="app" class="caja">
+    <div class="unidad"><span id="d" class="num">00</span>Días</div>
+    <div class="unidad"><span id="h" class="num">00</span>Horas</div>
+    <div class="unidad"><span id="m" class="num">00</span>Min</div>
+    <div class="unidad"><span id="s" class="num">00</span>Seg</div>
+  </div>
+
+  <script>
+    // Cambia esta fecha por el día de inicio (Año-Mes-DíaTHora:Minutos:Segundos)
+    const inicio = new Date("2024-02-02T00:00:00").getTime();
+    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+
+    function tick() {
+      // Restamos: hora actual menos la fecha de inicio
+      const diff = Date.now() - inicio;
+
+      // Por si se pone una fecha que aún no ha llegado
+      if (diff < 0) return;
+
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+
+      document.getElementById("d").textContent = pad(d);
+      document.getElementById("h").textContent = pad(h);
+      document.getElementById("m").textContent = pad(m);
+      document.getElementById("s").textContent = pad(s);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
